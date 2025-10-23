@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stopwatch Web App</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .stopwatch {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      width: 320px;
+    }
+
+    .time {
+      font-size: 3em;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .buttons button {
+      background: white;
+      border: none;
+      color: #0072ff;
+      font-weight: bold;
+      margin: 5px;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .buttons button:hover {
+      background: #0072ff;
+      color: white;
+    }
+
+    .laps {
+      margin-top: 20px;
+      max-height: 150px;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .lap {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 8px 15px;
+      margin: 5px 0;
+      border-radius: 10px;
+      font-size: 1em;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <h1>⏱ Stopwatch Application</h1>
+
+  <div class="stopwatch">
+    <div class="time" id="display">00:00:00</div>
+
+    <div class="buttons">
+      <button id="start">Start</button>
+      <button id="pause">Pause</button>
+      <button id="reset">Reset</button>
+      <button id="lap">Lap</button>
+    </div>
+
+    <div class="laps" id="laps"></div>
+  </div>
+
+  <footer>Developed by N Lokesh | SkillCraft Technology Internship</footer>
+
+  <script>
+    let timer;
+    let isRunning = false;
+    let seconds = 0;
+    const display = document.getElementById('display');
+    const laps = document.getElementById('laps');
+
+    function formatTime(sec) {
+      const hrs = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const secs = String(sec % 60).padStart(2, '0');
+      return `${hrs}:${mins}:${secs}`;
+    }
+
+    document.getElementById('start').onclick = () => {
+      if (!isRunning) {
+        isRunning = true;
+        timer = setInterval(() => {
+          seconds++;
+          display.textContent = formatTime(seconds);
+        }, 1000);
+      }
+    };
+
+    document.getElementById('pause').onclick = () => {
+      isRunning = false;
+      clearInterval(timer);
+    };
+
+    document.getElementById('reset').onclick = () => {
+      isRunning = false;
+      clearInterval(timer);
+      seconds = 0;
+      display.textContent = "00:00:00";
+      laps.innerHTML = "";
+    };
+
+    document.getElementById('lap').onclick = () => {
+      if (isRunning) {
+        const lapTime = formatTime(seconds);
+        const lapElement = document.createElement('div');
+        lapElement.className = 'lap';
+        lapElement.textContent = `Lap ${laps.children.length + 1}: ${lapTime}`;
+        laps.prepend(lapElement);
+      }
+    };
+  </script>
+</body>
+</html>
